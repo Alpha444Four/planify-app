@@ -149,7 +149,7 @@ export async function requestBrowserPermission(): Promise<boolean> {
 export function showBrowserNotification(title: string, body: string): void {
   if (typeof window === "undefined" || !("Notification" in window)) return;
   if (Notification.permission !== "granted") return;
-  new Notification(title, { body, icon: "/favicon.svg" });
+  new Notification(title, { body, icon: `${import.meta.env.BASE_URL}favicon.svg` });
 }
 
 export function checkSmartReminders(data: {

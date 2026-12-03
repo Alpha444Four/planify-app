@@ -64,7 +64,7 @@ export function PlanifyIcon({
 }) {
   return (
     <img
-      src="/brand/planify-icon.svg"
+      src={`${import.meta.env.BASE_URL}brand/planify-icon.svg`}
       alt=""
       aria-hidden
       className={cn("shrink-0 rounded-[22%] shadow-glow", ICON_SIZES[size], className)}
