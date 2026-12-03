@@ -1,5 +1,11 @@
 # Deploy Planify to Vercel
 
+This guide configures Vercel deployments. The public demo is currently hosted
+on GitHub Pages, so Vercel environment variables do not affect that site. For
+GitHub Pages, provide `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and
+`VITE_SITE_URL` at build time, then rebuild and redeploy the static site. Never
+commit these values in a populated `.env` file.
+
 ## Why builds fail with `TS18003: No inputs were found`
 
 Your GitHub repo must include the **`src/`** folder (all `.tsx` / `.ts` app code).  
@@ -37,11 +43,24 @@ Then rotate `JWT_SECRET` and any API keys.
 
 ## Environment variables (Vercel dashboard)
 
+Add these in **Project → Settings → Environment Variables**. Apply the Supabase
+and site URL values to **Production** and **Preview**, then redeploy.
+
 | Variable | Value |
 |----------|--------|
-| `VITE_USE_REAL_API` | `false` (demo mode on static hosting) |
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon/publishable key (client-visible) |
+| `VITE_SITE_URL` | The deployed Vercel site URL, without a trailing slash |
+| `VITE_USE_REAL_API` | `false` (Supabase auth is used when configured) |
 | `VITE_API_BASE_URL` | *(empty)* |
 | `VITE_APP_NAME` | `Planify` |
+
+Never put the Supabase `service_role` key in a `VITE_*` or `NEXT_PUBLIC_*`
+variable; those values are embedded in the public browser bundle. Configure
+Supabase **Authentication → URL Configuration** with the Vercel site URL and
+its `/auth/callback` and `/reset-password` redirect URLs. See
+[SUPABASE_SETUP.md](SUPABASE_SETUP.md) for the database migration and provider
+setup.
 
 ## Verify before push
 
